@@ -12,6 +12,11 @@
       box-sizing: border-box;
     }
 
+    html {
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: 'Poppins', sans-serif;
       color: #6B1414;
@@ -19,77 +24,80 @@
       overflow-x: hidden;
     }
 
-    /* FIXED BACKGROUND - Last page tak same rahega */
+    /* FIXED BACKGROUND - Mobile size 1080x1920 ya 1080x2340 ke hisaab se */
     .fixed-bg {
       position: fixed;
       inset: 0;
       width: 100%;
-      height: 100vh;
-      background-image: url('1.png'); /* Blank arch frame ho to yahan 'bg.png' likhein */
-      background-size: cover;
-      background-position: center top;
+      height: 100dvh;
+      background-image: url('1.png'); /* Blank arch frame ho to 'bg.png' likhein */
+      background-size: 100% 100%;
+      background-position: center center;
       background-repeat: no-repeat;
       z-index: -2;
     }
 
-    /* Halka ivory veil taaki upar ka text har section mein clear dikhe */
+    /* Soft center ivory glow taaki text arch ke andar crystal clear dikhe */
     .bg-overlay {
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at center, rgba(250, 246, 240, 0.78) 0%, rgba(250, 246, 240, 0.38) 58%, rgba(250, 246, 240, 0.08) 100%);
+      background: radial-gradient(ellipse 68% 58% at center, rgba(250, 246, 240, 0.88) 0%, rgba(250, 246, 240, 0.45) 60%, rgba(250, 246, 240, 0) 100%);
       z-index: -1;
       pointer-events: none;
     }
 
-    /* SCROLLABLE CONTENT */
-    .scroll-wrapper {
-      position: relative;
-      z-index: 1;
+    /* SCROLLABLE SECTIONS - Exact middle mein snap honge */
+    section {
+      height: 100dvh;
       width: 100%;
+      scroll-snap-align: center;
+      scroll-snap-stop: always;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 110px 32px 130px; /* Upar arch aur neeche doli ke liye safe space */
+      text-align: center;
     }
 
-    section {
-      min-height: 100vh;
+    /* Compact & clean content wrapper (no heavy box covering the frame) */
+    .content-inner {
+      max-width: 280px;
       width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 80px 24px;
-      text-align: center;
     }
 
-    .card-box {
-      max-width: 440px;
-      width: 100%;
-      padding: 36px 26px;
-      background: rgba(255, 251, 243, 0.86);
-      border: 1.5px solid rgba(212, 160, 23, 0.55);
-      border-radius: 24px;
-      backdrop-filter: blur(6px);
-      box-shadow: 0 12px 35px rgba(139, 28, 28, 0.12);
+    .subtitle {
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #9A3412;
+      margin-bottom: 10px;
+      font-weight: 500;
     }
 
     .ganesh-text {
       font-family: 'Great Vibes', cursive;
-      font-size: clamp(2.3rem, 7vw, 3.2rem);
+      font-size: clamp(2.1rem, 8vw, 2.7rem);
       color: #B91C1C;
       line-height: 1.25;
       margin-bottom: 10px;
     }
 
-    .subtitle {
-      font-size: 0.9rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: #9A3412;
-      margin-bottom: 20px;
+    .hero-note {
+      font-size: 0.82rem;
+      color: #7C2D12;
+      line-height: 1.5;
     }
 
     .scroll-hint {
-      margin-top: 28px;
-      font-size: 0.85rem;
+      margin-top: 24px;
+      font-size: 0.78rem;
       color: #B45309;
+      letter-spacing: 1px;
       animation: bounce 1.8s infinite;
     }
 
@@ -100,22 +108,22 @@
 
     /* Couple Details */
     .parents {
-      font-size: 0.95rem;
+      font-size: 0.86rem;
       color: #991B1B;
-      line-height: 1.6;
-      margin-bottom: 12px;
+      line-height: 1.5;
+      font-weight: 500;
     }
 
     .invite-line {
       font-style: italic;
-      font-size: 0.95rem;
+      font-size: 0.8rem;
       color: #7C2D12;
-      margin: 10px 0;
+      margin: 8px 0;
     }
 
     .couple-name {
       font-family: 'Cinzel', serif;
-      font-size: clamp(1.9rem, 6vw, 2.5rem);
+      font-size: clamp(1.55rem, 6.5vw, 1.95rem);
       font-weight: 700;
       color: #B91C1C;
       line-height: 1.2;
@@ -123,34 +131,33 @@
 
     .amp {
       font-family: 'Great Vibes', cursive;
-      font-size: 2.3rem;
+      font-size: 1.9rem;
       color: #D97706;
-      margin: 4px 0;
+      margin: 2px 0;
     }
 
     /* HEART SCRATCH CARD */
     .scratch-title {
       font-family: 'Cinzel', serif;
-      font-size: 1.5rem;
+      font-size: 1.3rem;
       color: #B91C1C;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .scratch-sub {
-      font-size: 0.88rem;
+      font-size: 0.8rem;
       color: #9A3412;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
 
     .heart-stage {
       position: relative;
-      width: 280px;
-      height: 252px;
+      width: 240px;
+      height: 216px;
       margin: 0 auto;
-      /* Exact smooth heart shape mask */
       -webkit-clip-path: url(#heartClip);
       clip-path: url(#heartClip);
-      filter: drop-shadow(0 12px 24px rgba(185, 28, 28, 0.25));
+      filter: drop-shadow(0 10px 20px rgba(185, 28, 28, 0.22));
       user-select: none;
       -webkit-user-select: none;
       touch-action: none;
@@ -164,12 +171,12 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px 20px 36px;
+      padding: 18px 16px 32px;
       text-align: center;
     }
 
     .heart-reveal .save-label {
-      font-size: 0.72rem;
+      font-size: 0.65rem;
       letter-spacing: 2px;
       text-transform: uppercase;
       color: #B45309;
@@ -178,14 +185,14 @@
 
     .heart-reveal .big-date {
       font-family: 'Cinzel', serif;
-      font-size: 1.55rem;
+      font-size: 1.45rem;
       font-weight: 700;
       color: #B91C1C;
-      line-height: 1.2;
+      line-height: 1.15;
     }
 
     .heart-reveal .day-text {
-      font-size: 0.88rem;
+      font-size: 0.78rem;
       color: #7C2D12;
       margin-top: 4px;
       font-weight: 500;
@@ -197,51 +204,67 @@
       width: 100%;
       height: 100%;
       cursor: pointer;
-      transition: opacity 0.6s ease;
+      transition: opacity 0.5s ease;
     }
 
     .revealed-msg {
-      margin-top: 16px;
-      font-size: 0.9rem;
+      margin-top: 14px;
+      font-size: 0.82rem;
       font-weight: 600;
       color: #B91C1C;
-      min-height: 22px;
+      min-height: 20px;
     }
 
     /* Events */
     .event-item {
-      padding: 14px 0;
+      width: 100%;
+      padding: 12px 0;
       border-bottom: 1px dashed rgba(217, 119, 6, 0.45);
     }
 
-    .event-item:last-child {
+    .event-item:last-of-type {
       border-bottom: none;
     }
 
     .event-name {
       font-family: 'Cinzel', serif;
-      font-size: 1.15rem;
+      font-size: 1.05rem;
       color: #B91C1C;
       font-weight: 700;
     }
 
     .event-time {
-      font-size: 0.88rem;
+      font-size: 0.8rem;
       color: #7C2D12;
       margin-top: 2px;
     }
 
     .brand-foot {
-      margin-top: 24px;
-      font-size: 0.78rem;
+      margin-top: 18px;
+      font-size: 0.72rem;
       letter-spacing: 1px;
       color: #9A3412;
+    }
+
+    /* Desktop preview: centered phone-sized frame */
+    @media (min-width: 600px) {
+      .fixed-bg {
+        max-width: 430px;
+        left: 50%;
+        transform: translateX(-50%);
+        box-shadow: 0 0 40px rgba(0, 0, 0, 0.15);
+      }
+      .bg-overlay {
+        max-width: 430px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
     }
   </style>
 </head>
 <body>
 
-  <!-- Hidden SVG Heart Clip Path -->
+  <!-- Smooth Heart Clip Path -->
   <svg width="0" height="0" style="position:absolute;">
     <defs>
       <clipPath id="heartClip" clipPathUnits="objectBoundingBox">
@@ -254,76 +277,69 @@
   <div class="fixed-bg"></div>
   <div class="bg-overlay"></div>
 
-  <!-- Scrollable Content Layer -->
-  <div class="scroll-wrapper">
+  <!-- Section 1: Hero -->
+  <section>
+    <div class="content-inner">
+      <div class="subtitle">॥ शुभ विवाह ॥</div>
+      <h1 class="ganesh-text">Om Shree<br>Ganeshay Namah</h1>
+      <p class="hero-note">With the blessings of elders and the Almighty</p>
+      <div class="scroll-hint">Scroll down ↓</div>
+    </div>
+  </section>
 
-    <!-- Section 1: Hero -->
-    <section>
-      <div class="card-box">
-        <div class="subtitle">॥ शुभ विवाह ॥</div>
-        <h1 class="ganesh-text">Om Shree<br>Ganeshay Namah</h1>
-        <p style="font-size:0.9rem; color:#7C2D12; margin-top:10px;">
-          With the blessings of elders and the Almighty
-        </p>
-        <div class="scroll-hint">Scroll down ↓</div>
-      </div>
-    </section>
+  <!-- Section 2: Couple Details -->
+  <section>
+    <div class="content-inner">
+      <p class="parents">Mr Manish Verma<br>&amp; Mrs Pooja Verma</p>
+      <p class="invite-line">cordially invite you to the wedding of their daughter</p>
+      <div class="couple-name">Aarti Verma</div>
+      <div class="amp">&amp;</div>
+      <div class="couple-name">Rohit Dikshit</div>
+      <p class="invite-line">son of</p>
+      <p class="parents">Mr Ragnish Dikshit<br>&amp; Mrs Mayuri Dikshit</p>
+    </div>
+  </section>
 
-    <!-- Section 2: Couple Details -->
-    <section>
-      <div class="card-box">
-        <p class="parents">Mr Manish Verma<br>&amp; Mrs Pooja Verma</p>
-        <p class="invite-line">cordially invite you to the wedding of their daughter</p>
-        <div class="couple-name">Aarti Verma</div>
-        <div class="amp">&amp;</div>
-        <div class="couple-name">Rohit Dikshit</div>
-        <p class="invite-line">son of</p>
-        <p class="parents" style="margin-bottom:0;">Mr Ragnish Dikshit<br>&amp; Mrs Mayuri Dikshit</p>
-      </div>
-    </section>
+  <!-- Section 3: Heart Scratch Card -->
+  <section>
+    <div class="content-inner">
+      <h2 class="scratch-title">Save The Date</h2>
+      <p class="scratch-sub">Gently scratch the heart</p>
 
-    <!-- Section 3: Heart Scratch Card -->
-    <section>
-      <div class="card-box">
-        <h2 class="scratch-title">Reveal The Date</h2>
-        <p class="scratch-sub">Apni ungli ya mouse se is dil ko scratch karein</p>
-
-        <div class="heart-stage" id="heartStage">
-          <div class="heart-reveal">
-            <span class="save-label">Save The Date</span>
-            <div class="big-date">14 Feb<br>2027</div>
-            <div class="day-text">Sunday • 7:00 PM</div>
-          </div>
-          <canvas id="scratchCanvas" width="280" height="252"></canvas>
+      <div class="heart-stage" id="heartStage">
+        <div class="heart-reveal">
+          <span class="save-label">Save The Date</span>
+          <div class="big-date">14 Feb<br>2027</div>
+          <div class="day-text">Sunday • 7:00 PM</div>
         </div>
-
-        <div class="revealed-msg" id="revealMsg"></div>
+        <canvas id="scratchCanvas" width="240" height="216"></canvas>
       </div>
-    </section>
 
-    <!-- Section 4: Events & Footer -->
-    <section>
-      <div class="card-box">
-        <h2 class="scratch-title" style="margin-bottom:14px;">Wedding Ceremonies</h2>
+      <div class="revealed-msg" id="revealMsg"></div>
+    </div>
+  </section>
 
-        <div class="event-item">
-          <div class="event-name">Haldi &amp; Mehendi</div>
-          <div class="event-time">13 Feb 2027 • 11:00 AM onwards</div>
-        </div>
-        <div class="event-item">
-          <div class="event-name">Sangeet Night</div>
-          <div class="event-time">13 Feb 2027 • 7:00 PM onwards</div>
-        </div>
-        <div class="event-item">
-          <div class="event-name">Shubh Vivah</div>
-          <div class="event-time">14 Feb 2027 • 7:00 PM onwards</div>
-        </div>
+  <!-- Section 4: Events -->
+  <section>
+    <div class="content-inner">
+      <h2 class="scratch-title" style="margin-bottom:10px;">Wedding Ceremonies</h2>
 
-        <div class="brand-foot">Designed with love • dishya.co</div>
+      <div class="event-item">
+        <div class="event-name">Haldi &amp; Mehendi</div>
+        <div class="event-time">13 Feb 2027 • 11:00 AM onwards</div>
       </div>
-    </section>
+      <div class="event-item">
+        <div class="event-name">Sangeet Night</div>
+        <div class="event-time">13 Feb 2027 • 7:00 PM onwards</div>
+      </div>
+      <div class="event-item">
+        <div class="event-name">Shubh Vivah</div>
+        <div class="event-time">14 Feb 2027 • 7:00 PM onwards</div>
+      </div>
 
-  </div>
+      <div class="brand-foot">Designed with love • dishya.co</div>
+    </div>
+  </section>
 
   <script>
     const canvas = document.getElementById('scratchCanvas');
@@ -332,7 +348,6 @@
     let isDrawing = false;
     let revealed = false;
 
-    // Golden-Red Festive Scratch Foil Layer
     function drawFoil() {
       const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
       grad.addColorStop(0, '#D4AF37');
@@ -341,20 +356,19 @@
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Subtle shimmer dots
-      for (let i = 0; i < 120; i++) {
+      for (let i = 0; i < 90; i++) {
         ctx.fillStyle = 'rgba(255, 255, 255, 0.25)';
         ctx.beginPath();
-        ctx.arc(Math.random() * canvas.width, Math.random() * canvas.height, Math.random() * 2 + 0.5, 0, Math.PI * 2);
+        ctx.arc(Math.random() * canvas.width, Math.random() * canvas.height, Math.random() * 1.8 + 0.5, 0, Math.PI * 2);
         ctx.fill();
       }
 
       ctx.fillStyle = '#5C1111';
-      ctx.font = '600 17px Poppins, sans-serif';
+      ctx.font = '600 15px Poppins, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('Scratch Me', canvas.width / 2, canvas.height / 2 - 8);
-      ctx.font = '400 13px Poppins, sans-serif';
-      ctx.fillText('to see the date ♥', canvas.width / 2, canvas.height / 2 + 16);
+      ctx.fillText('Scratch to Reveal', canvas.width / 2, canvas.height / 2 - 4);
+      ctx.font = '400 12px Poppins, sans-serif';
+      ctx.fillText('♥', canvas.width / 2, canvas.height / 2 + 16);
     }
 
     drawFoil();
@@ -375,7 +389,7 @@
       const pos = getPos(e);
       ctx.globalCompositeOperation = 'destination-out';
       ctx.beginPath();
-      ctx.arc(pos.x, pos.y, 24, 0, Math.PI * 2);
+      ctx.arc(pos.x, pos.y, 26, 0, Math.PI * 2);
       ctx.fill();
       checkProgress();
     }
@@ -387,11 +401,12 @@
       for (let i = 3; i < imageData.length; i += 4) {
         if (imageData[i] < 128) transparent++;
       }
-      if (transparent / total > 0.45) {
+      // Heart rectangle ka ~60% area cover karta hai, so 0.18 total ≈ 30% actual heart
+      if (transparent / total > 0.18) {
         revealed = true;
         canvas.style.opacity = '0';
         canvas.style.pointerEvents = 'none';
-        revealMsg.textContent = 'We can’t wait to celebrate with you! 🎉';
+        revealMsg.textContent = 'We can’t wait to celebrate with you! ✨';
       }
     }
 
