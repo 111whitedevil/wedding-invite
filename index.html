@@ -15,38 +15,49 @@
     html {
       scroll-snap-type: y mandatory;
       scroll-behavior: smooth;
+      background-color: #FAF6F0;
     }
 
     body {
       font-family: 'Poppins', sans-serif;
       color: #6B1414;
-      background-color: #FAF6F0;
+      background-color: transparent; /* Fix 1: taaki image body color ke peeche na chhupe */
       overflow-x: hidden;
     }
 
-    /* FIXED BACKGROUND - Mobile size 1080x1920 ya 1080x2340 ke hisaab se */
+    /* FIXED BACKGROUND - 1.png ab guaranteed upar dikhegi */
     .fixed-bg {
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
       width: 100%;
       height: 100dvh;
-      background-image: url('1.png'); /* Blank arch frame ho to 'bg.png' likhein */
+      background-image: url('./1.png');
       background-size: 100% 100%;
       background-position: center center;
       background-repeat: no-repeat;
-      z-index: -2;
-    }
-
-    /* Soft center ivory glow taaki text arch ke andar crystal clear dikhe */
-    .bg-overlay {
-      position: fixed;
-      inset: 0;
-      background: radial-gradient(ellipse 68% 58% at center, rgba(250, 246, 240, 0.88) 0%, rgba(250, 246, 240, 0.45) 60%, rgba(250, 246, 240, 0) 100%);
-      z-index: -1;
+      z-index: 0; /* Fix 2: negative z-index hata diya */
       pointer-events: none;
     }
 
-    /* SCROLLABLE SECTIONS - Exact middle mein snap honge */
+    /* Bilkul halka soft glow taaki text clearly padha jaye par frame na chhupe */
+    .bg-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100dvh;
+      background: radial-gradient(ellipse 60% 50% at center, rgba(250, 246, 240, 0.35) 0%, rgba(250, 246, 240, 0) 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* SCROLLABLE SECTIONS */
+    main {
+      position: relative;
+      z-index: 2; /* Content hamesha background ke upar rahega */
+    }
+
     section {
       height: 100dvh;
       width: 100%;
@@ -56,11 +67,10 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 110px 32px 130px; /* Upar arch aur neeche doli ke liye safe space */
+      padding: 110px 32px 130px;
       text-align: center;
     }
 
-    /* Compact & clean content wrapper (no heavy box covering the frame) */
     .content-inner {
       max-width: 280px;
       width: 100%;
@@ -248,16 +258,14 @@
 
     /* Desktop preview: centered phone-sized frame */
     @media (min-width: 600px) {
-      .fixed-bg {
-        max-width: 430px;
-        left: 50%;
-        transform: translateX(-50%);
-        box-shadow: 0 0 40px rgba(0, 0, 0, 0.15);
-      }
+      .fixed-bg,
       .bg-overlay {
         max-width: 430px;
         left: 50%;
         transform: translateX(-50%);
+      }
+      .fixed-bg {
+        box-shadow: 0 0 40px rgba(0, 0, 0, 0.15);
       }
     }
   </style>
@@ -277,69 +285,71 @@
   <div class="fixed-bg"></div>
   <div class="bg-overlay"></div>
 
-  <!-- Section 1: Hero -->
-  <section>
-    <div class="content-inner">
-      <div class="subtitle">॥ शुभ विवाह ॥</div>
-      <h1 class="ganesh-text">Om Shree<br>Ganeshay Namah</h1>
-      <p class="hero-note">With the blessings of elders and the Almighty</p>
-      <div class="scroll-hint">Scroll down ↓</div>
-    </div>
-  </section>
+  <main>
+    <!-- Section 1: Hero -->
+    <section>
+      <div class="content-inner">
+        <div class="subtitle">॥ शुभ विवाह ॥</div>
+        <h1 class="ganesh-text">Om Shree<br>Ganeshay Namah</h1>
+        <p class="hero-note">With the blessings of elders and the Almighty</p>
+        <div class="scroll-hint">Scroll down ↓</div>
+      </div>
+    </section>
 
-  <!-- Section 2: Couple Details -->
-  <section>
-    <div class="content-inner">
-      <p class="parents">Mr Manish Verma<br>&amp; Mrs Pooja Verma</p>
-      <p class="invite-line">cordially invite you to the wedding of their daughter</p>
-      <div class="couple-name">Aarti Verma</div>
-      <div class="amp">&amp;</div>
-      <div class="couple-name">Rohit Dikshit</div>
-      <p class="invite-line">son of</p>
-      <p class="parents">Mr Ragnish Dikshit<br>&amp; Mrs Mayuri Dikshit</p>
-    </div>
-  </section>
+    <!-- Section 2: Couple Details -->
+    <section>
+      <div class="content-inner">
+        <p class="parents">Mr Manish Verma<br>&amp; Mrs Pooja Verma</p>
+        <p class="invite-line">cordially invite you to the wedding of their daughter</p>
+        <div class="couple-name">Aarti Verma</div>
+        <div class="amp">&amp;</div>
+        <div class="couple-name">Rohit Dikshit</div>
+        <p class="invite-line">son of</p>
+        <p class="parents">Mr Ragnish Dikshit<br>&amp; Mrs Mayuri Dikshit</p>
+      </div>
+    </section>
 
-  <!-- Section 3: Heart Scratch Card -->
-  <section>
-    <div class="content-inner">
-      <h2 class="scratch-title">Save The Date</h2>
-      <p class="scratch-sub">Gently scratch the heart</p>
+    <!-- Section 3: Heart Scratch Card -->
+    <section>
+      <div class="content-inner">
+        <h2 class="scratch-title">Save The Date</h2>
+        <p class="scratch-sub">Gently scratch the heart</p>
 
-      <div class="heart-stage" id="heartStage">
-        <div class="heart-reveal">
-          <span class="save-label">Save The Date</span>
-          <div class="big-date">14 Feb<br>2027</div>
-          <div class="day-text">Sunday • 7:00 PM</div>
+        <div class="heart-stage" id="heartStage">
+          <div class="heart-reveal">
+            <span class="save-label">Save The Date</span>
+            <div class="big-date">14 Feb<br>2027</div>
+            <div class="day-text">Sunday • 7:00 PM</div>
+          </div>
+          <canvas id="scratchCanvas" width="240" height="216"></canvas>
         </div>
-        <canvas id="scratchCanvas" width="240" height="216"></canvas>
-      </div>
 
-      <div class="revealed-msg" id="revealMsg"></div>
-    </div>
-  </section>
-
-  <!-- Section 4: Events -->
-  <section>
-    <div class="content-inner">
-      <h2 class="scratch-title" style="margin-bottom:10px;">Wedding Ceremonies</h2>
-
-      <div class="event-item">
-        <div class="event-name">Haldi &amp; Mehendi</div>
-        <div class="event-time">13 Feb 2027 • 11:00 AM onwards</div>
+        <div class="revealed-msg" id="revealMsg"></div>
       </div>
-      <div class="event-item">
-        <div class="event-name">Sangeet Night</div>
-        <div class="event-time">13 Feb 2027 • 7:00 PM onwards</div>
-      </div>
-      <div class="event-item">
-        <div class="event-name">Shubh Vivah</div>
-        <div class="event-time">14 Feb 2027 • 7:00 PM onwards</div>
-      </div>
+    </section>
 
-      <div class="brand-foot">Designed with love • dishya.co</div>
-    </div>
-  </section>
+    <!-- Section 4: Events -->
+    <section>
+      <div class="content-inner">
+        <h2 class="scratch-title" style="margin-bottom:10px;">Wedding Ceremonies</h2>
+
+        <div class="event-item">
+          <div class="event-name">Haldi &amp; Mehendi</div>
+          <div class="event-time">13 Feb 2027 • 11:00 AM onwards</div>
+        </div>
+        <div class="event-item">
+          <div class="event-name">Sangeet Night</div>
+          <div class="event-time">13 Feb 2027 • 7:00 PM onwards</div>
+        </div>
+        <div class="event-item">
+          <div class="event-name">Shubh Vivah</div>
+          <div class="event-time">14 Feb 2027 • 7:00 PM onwards</div>
+        </div>
+
+        <div class="brand-foot">Designed with love • dishya.co</div>
+      </div>
+    </section>
+  </main>
 
   <script>
     const canvas = document.getElementById('scratchCanvas');
@@ -401,7 +411,6 @@
       for (let i = 3; i < imageData.length; i += 4) {
         if (imageData[i] < 128) transparent++;
       }
-      // Heart rectangle ka ~60% area cover karta hai, so 0.18 total ≈ 30% actual heart
       if (transparent / total > 0.18) {
         revealed = true;
         canvas.style.opacity = '0';
